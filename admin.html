@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Selection System | Admin Panel</title>
+    <link rel="stylesheet" href="/college-selection-system/css/style.css">
+    <link rel="stylesheet" href="/college-selection-system/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/college-selection-system/index.html" class="logo">
+                <i class="fas fa-university"></i> EduSelect Admin
+            </a>
+            <div class="nav-menu">
+                <a href="/college-selection-system/index.html" class="nav-link">Home</a>
+                <a href="/college-selection-system/colleges.html" class="nav-link">Colleges</a>
+                <a href="/college-selection-system/admin.html" class="nav-link active admin-btn">
+                    <i class="fas fa-user-shield"></i> Admin Panel
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <div class="admin-profile">
+                <div class="profile-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>Administrator</h3>
+                <p>Super User</p>
+            </div>
+            
+            <div class="admin-menu">
+                <a href="#dashboard" class="menu-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#add-college" class="menu-item" onclick="showSection('add-college')">
+                    <i class="fas fa-plus-circle"></i> Add College
+                </a>
+                <a href="#manage-colleges" class="menu-item" onclick="showSection('manage-colleges')">
+                    <i class="fas fa-edit"></i> Manage Colleges
+                </a>
+                <a href="#analytics" class="menu-item" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </a>
+                <a href="/college-selection-system/index.html" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i> Exit Admin
+                </a>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="admin-section active">
+                <h2>Admin Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3 id="totalColleges">0</h3>
+                        <p>Total Colleges</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>24</h3>
+                        <p>Today's Visitors</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>156</h3>
+                        <p>Comparisons Made</p>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn-admin" onclick="showSection('add-college')">
+                            <i class="fas fa-plus"></i> Add New College
+                        </button>
+                        <button class="btn-admin" onclick="showSection('manage-colleges')">
+                            <i class="fas fa-edit"></i> Edit Colleges
+                        </button>
+                        <button class="btn-admin" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add College Section -->
+            <div id="add-college" class="admin-section">
+                <h2>Add New College</h2>
+                <form id="collegeForm" class="admin-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="collegeName">College Name *</label>
+                            <input type="text" id="collegeName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <input type="text" id="location" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="type">College Type *</label>
+                            <select id="type" required>
+                                <option value="">Select Type</option>
+                                <option value="Government">Government</option>
+                                <option value="Private">Private</option>
+                                <option value="Deemed">Deemed University</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="courses">Courses Offered *</label>
+                            <select id="courses" multiple required>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Science">Science</option>
+                                <option value="Law">Law</option>
+                            </select>
+                            <small>Hold Ctrl to select multiple</small>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="description">Description *</label>
+                            <textarea id="description" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fees">Annual Fees (₹) *</label>
+                            <input type="number" id="fees" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="placement">Avg Placement (₹ LPA)</label>
+                            <input type="number" id="placement" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rating">Rating (1-5)</label>
+                            <input type="number" id="rating" min="1" max="5" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="imageUrl">College Image URL</label>
+                            <input type="url" id="imageUrl">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="website">Website URL</label>
+                            <input type="url" id="website">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> Add College
+                        </button>
+                        <button type="reset" class="btn-reset">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="preview-section">
+                    <h3>Preview</h3>
+                    <div id="collegePreview" class="college-preview">
+                        <!-- Preview will be generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Colleges Section -->
+            <div id="manage-colleges" class="admin-section">
+                <h2>Manage Colleges</h2>
+                <div class="search-admin">
+                    <input type="text" id="adminSearch" placeholder="Search colleges..." 
+                           onkeyup="searchAdminColleges()">
+                </div>
+                
+                <div class="colleges-list" id="adminCollegesList">
+                    <!-- Colleges will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics" class="admin-section">
+                <h2>Analytics Dashboard</h2>
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Colleges by Type</h3>
+                        <canvas id="collegeTypeChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Colleges by Location</h3>
+                        <canvas id="locationChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <!-- Activity logs will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <!-- Same footer as index.html -->
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/college-selection-system/js/main.js"></script>
+    <script src="/college-selection-system/js/admin.js"></script>
+</body>
+</html>
